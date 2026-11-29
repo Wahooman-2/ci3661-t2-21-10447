@@ -28,6 +28,11 @@ prela(ci3725, ci4721).
 % ------------------------------------------------- tus predicados
 
 % prelacion_total(?A, ?B)
+prelacion_total(A, B) :-
+    prela(A, B).
+
+prelacion_total(A, B) :-
+    prela(A, C), prelacion_total(C, B).
 
 % cadena(?A, ?B, ?Camino)
 
