@@ -1,1 +1,18 @@
+1. c) Al añadir el hecho que completa el ciclo y relizar la consulta "prelacion_total(ma1111, X)."
+La manera en la que esta definida el predicado hará que se genere un arbol de búsqueda infinito,
+esto significa que siempre que el programa encuentre un X valido y le pidas otro, se va a poder
+regresar y conseguir una opción valida nueva, causando el efecto de conseguir Xs validas infinitas.
 
+Ahora, al consultar "prelacion_total(ci3661, ma1111).", evidentemente retorna "false." porque
+ci3661 no prela a nadie, pero mas especifico, al hacer la pregunta, el predicado primero
+revisa si existe "prela(ci3661, ma1111)", al ver que no, busca algún hecho de la forma
+"prela(ci3661, C)", observa que no existe tal predicado y detiene la búsqueda sin ejecutar
+la parte recursiva.
+
+Invertir las clausulas del predicado no cambia el resultado, ahora el programa revisa de una
+si existe algún hecho de la forma "prela(ci3661, C)", ve que no, y se detiene.
+
+Voltear el orden de los objeteivos de la clausula recursiva hace que ahora primero se intente
+resolver "prelacion_total(C, ma1111)", si existe un hecho que lo resuelve, lo que hace que la
+busqueda caiga en el bucle recursivo y por lo tanto el otro objetivo nunca se valida, lo que
+resulta en que el programa nunca retorne un respuesta.

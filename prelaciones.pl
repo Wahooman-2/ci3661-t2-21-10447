@@ -24,8 +24,10 @@ prela(ci3641, ci3725).
 prela(ci2527, ci3725).
 prela(ci2613, ci3825).
 prela(ci3725, ci4721).
+prela(ci3661, ma1111).
 
 % ------------------------------------------------- tus predicados
+
 
 % prelacion_total(?A, ?B)
 prelacion_total(A, B) :-
@@ -35,7 +37,24 @@ prelacion_total(A, B) :-
     prela(A, C), prelacion_total(C, B).
 
 % cadena(?A, ?B, ?Camino)
+cadena(A, B, [A, B]) :-
+    prela(A, B).
+
+cadena(A, B, [A | Rest]) :-
+    prela(A, C), cadena(C, B, Rest).
 
 % no_miembro(+X, +Lista)
+no_miembro(X, []).
+no_miembro(X, [Head | Tail]) :-
+    X \== Head, no_miembro(X, Tail).
+
+% assits(+A, ?B, +Seen, ?Camino)
+assist(A, B, Seen, [A, B]) :-
+    no_miembro(A, Seen), prela(A, B), no_miembro(B, [A | Seen]).
+
+assist(A, B, Seen, [A | Rest]) :-
+    no_miembro(A, Seen), prela(A, C), assist(C, B, [A | Seen], Rest).
 
 % cadena_segura(+A, ?B, ?Camino)
+cadena_segura(A, B, Camino) :-
+    assist(A, B, [], Camino).
