@@ -1,3 +1,6 @@
+Utilicé gemini para la verificción de correctitud de código, debugging the caso extraños
+ explicaciones del comportamiento del lenguaje.
+
 1. c) Al añadir el hecho que completa el ciclo y relizar la consulta "prelacion_total(ma1111, X)."
 La manera en la que esta definida el predicado hará que se genere un arbol de búsqueda infinito,
 esto significa que siempre que el programa encuentre un X valido y le pidas otro, se va a poder
