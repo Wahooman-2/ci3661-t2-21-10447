@@ -16,3 +16,24 @@ Voltear el orden de los objeteivos de la clausula recursiva hace que ahora prime
 resolver "prelacion_total(C, ma1111)", si existe un hecho que lo resuelve, lo que hace que la
 busqueda caiga en el bucle recursivo y por lo tanto el otro objetivo nunca se valida, lo que
 resulta en que el programa nunca retorne un respuesta.
+
+2. c) Si preguntamos "aplazado(kyoko)" el programa responde "true." dos veces, esto se debe a que
+kyoko tiene dos materias reprobadas en la base de conocimiento. Mientras que es redundandte, es
+el comportamiento esperado; el backtracking busca algún hecho de la forma "nota(kyoko, _, n)
+donde n < 50. Al encontrar la primera retorna "true." y se detiene, al introducir ";" le pedimos
+al programa que siga buscando, encuentra la segunda, retorna "true." de nuevo, y luego se detiene.
+
+2. e) "companeros(madoka, homura)" es exitoso dos veces porque madoka y homura comparten dos clases
+distintas; ci2613 y ci3661. Esto significa que el buscador encuentra el primer match, retorna
+un "true.", ve que puede seguir buscando y encontra el segundo match, lo que genera el segundo
+"true.".
+
+Al ejecutar companeros(X, Y) con comparación al final, se imprimen todos los posibles pares de
+X y Y de la manera esperada, pero si se coloca la comparación al inicio junto con lo pares
+esperados también se imprime posibilidades como "X = Y, Y = madoka", pareciera que acepta madoka
+dos veces aunque se pida explicitamente que sean estudiantes distintos. Esto se debe a que
+al colocar la comparación al inicio, las variables X y Y no han sido ligados con nada aún, por
+lo tanto basta con que tengan nombres distintos para pasar la comparación. Si se coloca al final,
+para el momento que se comparan X y Y, ya se ejecutaron cursa(E1, Materia) y cursa(E2, Materia).
+A X y a Y ya se le ligaron los valores de E1 y E2 correspondientemente, entonces la comparación
+verifica que sus valores sean distintos.

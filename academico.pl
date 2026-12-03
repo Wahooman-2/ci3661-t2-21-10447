@@ -1,8 +1,8 @@
 % =====================================================================
 %  CI-3661 — Tarea 2 (Prolog) — Septiembre–Diciembre 2026
 %  Problema 2: base de datos académica
-%  Nombre:
-%  Carnet:
+%  Nombre: Brian Orta
+%  Carnet: 21-10447
 % =====================================================================
 :- encoding(utf8).
 
@@ -47,13 +47,27 @@ requisitos(ci2525, [ma1111]).
 % ------------------------------------------------- Problema 2
 
 % profesor_de(?Profesor, ?Estudiante)
+profesor_de(Profesor, Estudiante) :-
+    dicta(Profesor, Materia), cursa(Estudiante, Materia).
 
 % aprobado(?Estudiante, ?Materia)
+aprobado(Estudiante, Materia) :-
+    cursa(Estudiante, Materia), nota(Estudiante, Materia, Nota), Nota >= 50.
 
 % aplazado(?Estudiante)
+aplazado(Estudiante) :-
+    nota(Estudiante, _, Nota), Nota < 50.
 
 % aprobo_todas(?Estudiante, +Materias)
+aprobo_todas(_, []).
+
+aprobo_todas(Estudiante, [Primera | Resto]) :-
+    aprobado(Estudiante, Primera), aprobo_todas(Estudiante, Resto).
 
 % puede_inscribir(?Estudiante, ?Materia)
+puede_inscribir(Estudiante, Materia) :-
+    requisitos(Materia, Req), aprobo_todas(Estudiante, Req).
 
 % companeros(?E1, ?E2)
+companeros(E1, E2) :-
+    cursa(E1, Materia), cursa(E2, Materia), E1 \== E2.
