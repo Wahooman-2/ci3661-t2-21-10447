@@ -46,28 +46,36 @@ requisitos(ci2525, [ma1111]).
 
 % ------------------------------------------------- Problema 2
 
+% Profesor es profesor de Estudiante sii Profesor dicta alguna materia que Estudiante currsa o cursó.
 % profesor_de(?Profesor, ?Estudiante)
 profesor_de(Profesor, Estudiante) :-
     dicta(Profesor, Materia), cursa(Estudiante, Materia).
 
+% Estudiante aprueba Materia sii Estudiante cursa Materia y su not es mayor o igual a 50.
 % aprobado(?Estudiante, ?Materia)
 aprobado(Estudiante, Materia) :-
     cursa(Estudiante, Materia), nota(Estudiante, Materia, Nota), Nota >= 50.
 
+% Estudiante es alazado sii existe alguna materia que cursó tal que su nota es menor  50.
 % aplazado(?Estudiante)
 aplazado(Estudiante) :-
     nota(Estudiante, _, Nota), Nota < 50.
 
+% Estudiante aprueba todas sii para todas las materias de Materias, Estudiante
+% cursó la materia y su nota es mayor o igual a 50.
 % aprobo_todas(?Estudiante, +Materias)
 aprobo_todas(_, []).
 
 aprobo_todas(Estudiante, [Primera | Resto]) :-
     aprobado(Estudiante, Primera), aprobo_todas(Estudiante, Resto).
 
+% Estudiante puede inscribir Materia sii Estudiante aprobó todas las materias que son requisitos
+% de Materia.
 % puede_inscribir(?Estudiante, ?Materia)
 puede_inscribir(Estudiante, Materia) :-
     requisitos(Materia, Req), aprobo_todas(Estudiante, Req).
 
+% E1 y E2 son companeros sii E1 y E2 son distintos y cursan o cursaron alguna materia juntos.
 % companeros(?E1, ?E2)
 companeros(E1, E2) :-
     cursa(E1, Materia), cursa(E2, Materia), E1 \== E2.
