@@ -24,11 +24,10 @@ prela(ci3641, ci3725).
 prela(ci2527, ci3725).
 prela(ci2613, ci3825).
 prela(ci3725, ci4721).
-prela(ci3661, ma1111).
 
 % ------------------------------------------------- tus predicados
 
-
+% A prela totalmente a B sii existe una cadena de prelaciones de A hasta B.
 % prelacion_total(?A, ?B)
 prelacion_total(A, B) :-
     prela(A, B).
@@ -36,6 +35,7 @@ prelacion_total(A, B) :-
 prelacion_total(A, B) :-
     prela(A, C), prelacion_total(C, B).
 
+% Camino es una lista de todas las materias que hay que aprobar para inscribir B, empezando por A.
 % cadena(?A, ?B, ?Camino)
 cadena(A, B, [A, B]) :-
     prela(A, B).
@@ -43,18 +43,21 @@ cadena(A, B, [A, B]) :-
 cadena(A, B, [A | Rest]) :-
     prela(A, C), cadena(C, B, Rest).
 
+% X no es miembro de lista sii no pertenece a ella.
 % no_miembro(+X, +Lista)
-no_miembro(X, []).
+no_miembro(_, []).
 no_miembro(X, [Head | Tail]) :-
     X \== Head, no_miembro(X, Tail).
 
-% assits(+A, ?B, +Seen, ?Camino)
+% Seen contiene contiene a una materia si esta es parte de la cadena de A hasta B y ya fue visitada.
+% assist(+A, ?B, +Seen, ?Camino)
 assist(A, B, Seen, [A, B]) :-
     no_miembro(A, Seen), prela(A, B), no_miembro(B, [A | Seen]).
 
 assist(A, B, Seen, [A | Rest]) :-
     no_miembro(A, Seen), prela(A, C), assist(C, B, [A | Seen], Rest).
 
+% Camino contiene a todas las materias que hay que aprobar para inscribir B, empezando por A sin repetirse.
 % cadena_segura(+A, ?B, ?Camino)
 cadena_segura(A, B, Camino) :-
     assist(A, B, [], Camino).
