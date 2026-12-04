@@ -1,8 +1,8 @@
 % =====================================================================
 %  CI-3661 — Tarea 2 (Prolog) — Septiembre–Diciembre 2026
 %  Problema 3: compresión de listas
-%  Nombre:
-%  Carnet:
+%  Nombre: Brian Orta
+%  Carnet: 21-10447
 % =====================================================================
 :- encoding(utf8).
 

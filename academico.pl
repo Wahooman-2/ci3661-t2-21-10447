@@ -46,17 +46,17 @@ requisitos(ci2525, [ma1111]).
 
 % ------------------------------------------------- Problema 2
 
-% Profesor es profesor de Estudiante sii Profesor dicta alguna materia que Estudiante currsa o cursó.
+% Profesor es profesor de Estudiante sii Profesor dicta alguna materia que Estudiante cursa o cursó.
 % profesor_de(?Profesor, ?Estudiante)
 profesor_de(Profesor, Estudiante) :-
     dicta(Profesor, Materia), cursa(Estudiante, Materia).
 
-% Estudiante aprueba Materia sii Estudiante cursa Materia y su not es mayor o igual a 50.
+% Estudiante aprueba Materia sii Estudiante cursa Materia y su nota es mayor o igual a 50.
 % aprobado(?Estudiante, ?Materia)
 aprobado(Estudiante, Materia) :-
     cursa(Estudiante, Materia), nota(Estudiante, Materia, Nota), Nota >= 50.
 
-% Estudiante es alazado sii existe alguna materia que cursó tal que su nota es menor  50.
+% Estudiante es aplazado sii existe alguna materia que cursó tal que su nota es menor que 50.
 % aplazado(?Estudiante)
 aplazado(Estudiante) :-
     nota(Estudiante, _, Nota), Nota < 50.

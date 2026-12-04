@@ -1,7 +1,7 @@
-Utilicé gemini para la verificción de correctitud de código, debugging the caso extraños y
+Utilicé gemini para la verificación de correctitud de código, debugging de casos extraños y
 explicaciones del comportamiento del lenguaje.
 
-1. c) Al añadir el hecho que completa el ciclo y relizar la consulta "prelacion_total(ma1111, X)."
+1. c) Al añadir el hecho que completa el ciclo y realizar la consulta "prelacion_total(ma1111, X)."
 La manera en la que esta definida el predicado hará que se genere un arbol de búsqueda infinito,
 esto significa que siempre que el programa encuentre un X valido y le pidas otro, se va a poder
 regresar y conseguir una opción valida nueva, causando el efecto de conseguir Xs validas infinitas.
@@ -12,31 +12,90 @@ revisa si existe "prela(ci3661, ma1111)", al ver que no, busca algún hecho de l
 "prela(ci3661, C)", observa que no existe tal predicado y detiene la búsqueda sin ejecutar
 la parte recursiva.
 
-Invertir las clausulas del predicado no cambia el resultado, ahora el programa revisa de una
-si existe algún hecho de la forma "prela(ci3661, C)", ve que no, y se detiene.
+Invertir las clausulas del predicado no cambia el resultado de "prelacion_total(ci3661, ma1111).",
+ahora el programa revisa de una si existe algún hecho de la forma "prela(ci3661, C)", ve que no,
+y se detiene. Por otro lado, si se pregunta "prelacion_total(ma1111, X).", ahora el programa
+entra en el caso recursivo de una vez, cayendo en un loop infinito hasta que colapsa la pila
+y se detiene con error.
 
-Voltear el orden de los objeteivos de la clausula recursiva hace que ahora primero se intente
-resolver "prelacion_total(C, ma1111)", si existe un hecho que lo resuelve, lo que hace que la
-busqueda caiga en el bucle recursivo y por lo tanto el otro objetivo nunca se valida, lo que
-resulta en que el programa nunca retorne un respuesta.
+Voltear el orden de los objetivos de la clausula recursiva hace que ahora primero se intente
+resolver "prelacion_total(C, ma1111)", efectivamente existe un hecho que lo resuelve, lo que
+hace que la busqueda caiga en el bucle recursivo, lo que resulta en que el programa nunca retorne
+una respuesta.
+
+Y si probamos "prelacion_total(ma1111, X)." lista todas las materias que componen el ciclo
+sin parar.
 
 2. c) Si preguntamos "aplazado(kyoko)" el programa responde "true." dos veces, esto se debe a que
-kyoko tiene dos materias reprobadas en la base de conocimiento. Mientras que es redundandte, es
-el comportamiento esperado; el backtracking busca algún hecho de la forma "nota(kyoko, _, n)
-donde n < 50. Al encontrar la primera retorna "true." y se detiene, al introducir ";" le pedimos
+kyoko tiene dos materias reprobadas en la base de conocimiento. Mientras que es redundante, es
+el comportamiento esperado; el backtracking busca algún hecho de la forma "nota(kyoko, _, N)"
+donde N < 50. Al encontrar la primera retorna "true." y se detiene, al introducir ";" le pedimos
 al programa que siga buscando, encuentra la segunda, retorna "true." de nuevo, y luego se detiene.
 
 2. e) "companeros(madoka, homura)" es exitoso dos veces porque madoka y homura comparten dos clases
 distintas; ci2613 y ci3661. Esto significa que el buscador encuentra el primer match, retorna
-un "true.", ve que puede seguir buscando y encontra el segundo match, lo que genera el segundo
+un "true.", ve que puede seguir buscando y encuentra el segundo match, lo que genera el segundo
 "true.".
 
 Al ejecutar companeros(X, Y) con comparación al final, se imprimen todos los posibles pares de
-X y Y de la manera esperada, pero si se coloca la comparación al inicio junto con lo pares
+X y Y de la manera esperada, pero si se coloca la comparación al inicio junto con los pares
 esperados también se imprime posibilidades como "X = Y, Y = madoka", pareciera que acepta madoka
 dos veces aunque se pida explicitamente que sean estudiantes distintos. Esto se debe a que
-al colocar la comparación al inicio, las variables X y Y no han sido ligados con nada aún, por
+al colocar la comparación al inicio, las variables X y Y no han sido ligadas con nada aún, por
 lo tanto basta con que tengan nombres distintos para pasar la comparación. Si se coloca al final,
 para el momento que se comparan X y Y, ya se ejecutaron cursa(E1, Materia) y cursa(E2, Materia).
 A X y a Y ya se le ligaron los valores de E1 y E2 correspondientemente, entonces la comparación
 verifica que sus valores sean distintos.
+
+3. c)
+Para comprimir:
+    (-, -) Preguntar "comprimir(X, Y)." retorna "X = Y, Y = []", si pedimos mas retorna "X = [_A], Y = [_A-1]"
+    seguido por "X = [_A, _A], Y = [_A-2]" y continua sucesivamente sin parar.
+    Esto se debe a que primero hace match con los dos casos bases, y luego se queda atascado en
+    el caso recursivo de seguir aumentando a-N hasta que no hayan mas as.
+
+    (+, -) Preguntar "comprimir([2, 1, 1, 0, 4, 4, 7], C)." retorna el resultado esperado; "C = [2-1, 1-2, 0-1, 4-2, 7-1]"
+    y si le pides mas culmina con "false.".
+    Esto es gracias a como esta definido el predicado del programa, va consumiendo cada valor de la lista para
+    ir construyendo C hasta que termina.
+
+    (-, +) Preguntar "comprimir(C, [2-1, 1-2, 0-1, 4-2, 7-1])." genera un error de stack overflow.
+    Esto se debe a que el primer objetivo de la primera clausula recursiva es la llamada
+    recursiva, entonces el programa entra en un loop infinito de hacer match, lo que termina
+    colapsando la pila.
+
+    (+, +) Preguntar "comprimir([2, 1, 1, 0, 4, 4, 7], [2-1, 1-2, 0-1, 4-2, 7-1])." retorna "true.",
+    si pedimos mas culmina con "false.".
+    Este es el comportamiento esperado el programa, siguiendo la misma explicación del caso
+    "comprimir([2, 1, 1, 0, 4, 4, 7], C).".
+
+Para expandir:
+    (-, -) Preguntar "expandir(X, Y)." retorna "X = Y, Y = []". Si pedimos mas retorna X = [_A-1], Y = [_A],
+    luego X = [_A-1, _B-1], Y = [_A, _B] y continua sucesivamente sin parar.
+    Esto se debe a que, como con "comprimir(X, Y).", primero hace un match generico con el caso base
+    y luego se queda atascado haciendo matches en la primera clausula que consigue.
+    Solo que esta vez esa clausula es el que elimina un a-1 cuando se termina de expandir, lo
+    que hace que siga generando elementos con una sola aparición.
+
+    (+, -) Preguntar "expandir([2-1, 1-2, 0-1, 4-2, 7-1], C)." retorna "C = [2, 1, 1, 0, 4, 4, 7]", si
+    pedimos mas culmina con "false.". Una vez mas, comportamiento esperado por como se definió
+    el predicado.
+
+    (-, +) Preguntar "expandir(C, [2, 1, 1, 0, 4, 4, 7])." retorna "C = [2-1, 1-1, 1-1, 0-1, 4-1, 4-1, 7-1]",
+    y si pedimos mas suelta el error "Arguments are not sufficiently instantiated".
+    Este comportamiento particular se debe a que primero intenta producir una lista
+    usando nada mas la primera clausula, lo que lleva a que todos los valores sean de la forma
+    a-1. Luego al pedir mas intenta usar la segunda clausula, cuando prueba N > 1 ve que no hay
+    un valor definido para N y genera el error.
+
+    (+, +) Preguntar "expandir([2-1, 1-2, 0-1, 4-2, 7-1], [2, 1, 1, 0, 4, 4, 7])." retorna "true." y
+    luego culmina con un "false.". De nuevo, el comportamiento esperado.
+
+Estoy seguro de que con herramientas adicionales si se puede crear un predicado que pueda calcular
+ambas cosas. Respecto a los míos, en ambos casos habría que cambiar la lógica sencilla por algo
+mas bidireccional, es difícil crear un predicado versatil cuando se depende de predicados que
+necesitan un valor definido para poder funcionar. En comprimir lo principal sería encontrar una
+manera de colocar la llamada recursiva al final. Por otro lado, expandir esta un poco mas cerca,
+por lo menos produce algo, pero habría que configurar las clausulas de una manera mas ingeniosa
+para que no se conforme con producir una regla una y otra vez. Adicionalmente harían falta
+guardias para lidiar con el N no inicializado.

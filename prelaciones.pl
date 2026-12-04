@@ -35,7 +35,8 @@ prelacion_total(A, B) :-
 prelacion_total(A, B) :-
     prela(A, C), prelacion_total(C, B).
 
-% Camino es una lista de todas las materias que hay que aprobar para inscribir B, empezando por A.
+% Camino es una lista de una cadena de materias donde cada una prela directamente a
+% la siguiente, empezando por A y terminando en B.
 % cadena(?A, ?B, ?Camino)
 cadena(A, B, [A, B]) :-
     prela(A, B).
@@ -49,7 +50,8 @@ no_miembro(_, []).
 no_miembro(X, [Head | Tail]) :-
     X \== Head, no_miembro(X, Tail).
 
-% Seen contiene contiene a una materia si esta es parte de la cadena de A hasta B y ya fue visitada.
+% Seen contiene a una materia si esta es parte de la cadena de A hasta B y ya fue visitada.
+% Camino contiene a todas las materias que hay que aprobar para inscribir B, empezando por A sin repetir.
 % assist(+A, ?B, +Seen, ?Camino)
 assist(A, B, Seen, [A, B]) :-
     no_miembro(A, Seen), prela(A, B), no_miembro(B, [A | Seen]).
